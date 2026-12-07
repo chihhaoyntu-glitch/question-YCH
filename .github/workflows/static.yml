@@ -1,0 +1,15 @@
+<!-- 簡易範例：用隱藏 iframe 攔截跳轉，自訂送出後的畫面 -->
+<script>let submitted = false;</script>
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" 
+        onload="if(submitted) { window.location='thank-you.html'; }"></iframe>
+
+<form action="你的_formResponse_網址" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+  <!-- 姓名欄位 -->
+  <input type="text" name="entry.123456789" placeholder="請輸入姓名" required>
+  
+  <!-- 單選題（value 必須與 Google 表單設定的選項文字一模一樣） -->
+  <label><input type="radio" name="entry.987654321" value="選項一"> 選項一</label>
+  <label><input type="radio" name="entry.987654321" value="選項二"> 選項二</label>
+
+  <button type="submit">送出問卷</button>
+</form>
